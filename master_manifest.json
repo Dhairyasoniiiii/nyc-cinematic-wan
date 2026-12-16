@@ -1,0 +1,292 @@
+{
+  "master": "final_nyc_master.mp4",
+  "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "renderer": "Kaggle notebook GPU, 2x NVIDIA T4, fp16 (VAE decode in fp16)",
+  "reference": "flagship-nyc-exp OSMNYC camera waypoints (15 beats)",
+  "duration_seconds": 36.0,
+  "resolution": [
+    1280,
+    704
+  ],
+  "fps": 24,
+  "gop": 12,
+  "overlap": 0.35,
+  "slowdown": 2.5372,
+  "smooth": "minterpolate fps=96 mi_mode=mci mc_mode=aobmc vsbmc=1",
+  "shots": [
+    {
+      "id": 1,
+      "clip": "clip_01.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 2,
+      "clip": "clip_02.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 3,
+      "clip": "clip_03.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 4,
+      "clip": "clip_04.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 5,
+      "clip": "clip_05.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 6,
+      "clip": "clip_06.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 7,
+      "clip": "clip_07.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 8,
+      "clip": "clip_08.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 9,
+      "clip": "clip_09.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 10,
+      "clip": "clip_10.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 11,
+      "clip": "clip_11.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 12,
+      "clip": "clip_12.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 13,
+      "clip": "clip_13.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 14,
+      "clip": "clip_14.mp4",
+      "source_seconds": 1.04
+    },
+    {
+      "id": 15,
+      "clip": "clip_15.mp4",
+      "source_seconds": 1.04
+    }
+  ],
+  "stills": [
+    {
+      "file": "qc_01_first.jpg",
+      "label": "shot 01 first"
+    },
+    {
+      "file": "qc_01_last.jpg",
+      "label": "shot 01 last"
+    },
+    {
+      "file": "qc_01_mid.jpg",
+      "label": "shot 01 mid"
+    },
+    {
+      "file": "qc_02_first.jpg",
+      "label": "shot 02 first"
+    },
+    {
+      "file": "qc_02_last.jpg",
+      "label": "shot 02 last"
+    },
+    {
+      "file": "qc_02_mid.jpg",
+      "label": "shot 02 mid"
+    },
+    {
+      "file": "qc_03_first.jpg",
+      "label": "shot 03 first"
+    },
+    {
+      "file": "qc_03_last.jpg",
+      "label": "shot 03 last"
+    },
+    {
+      "file": "qc_03_mid.jpg",
+      "label": "shot 03 mid"
+    },
+    {
+      "file": "qc_04_first.jpg",
+      "label": "shot 04 first"
+    },
+    {
+      "file": "qc_04_last.jpg",
+      "label": "shot 04 last"
+    },
+    {
+      "file": "qc_04_mid.jpg",
+      "label": "shot 04 mid"
+    },
+    {
+      "file": "qc_05_first.jpg",
+      "label": "shot 05 first"
+    },
+    {
+      "file": "qc_05_last.jpg",
+      "label": "shot 05 last"
+    },
+    {
+      "file": "qc_05_mid.jpg",
+      "label": "shot 05 mid"
+    },
+    {
+      "file": "qc_06_first.jpg",
+      "label": "shot 06 first"
+    },
+    {
+      "file": "qc_06_last.jpg",
+      "label": "shot 06 last"
+    },
+    {
+      "file": "qc_06_mid.jpg",
+      "label": "shot 06 mid"
+    },
+    {
+      "file": "qc_07_first.jpg",
+      "label": "shot 07 first"
+    },
+    {
+      "file": "qc_07_last.jpg",
+      "label": "shot 07 last"
+    },
+    {
+      "file": "qc_07_mid.jpg",
+      "label": "shot 07 mid"
+    },
+    {
+      "file": "qc_08_first.jpg",
+      "label": "shot 08 first"
+    },
+    {
+      "file": "qc_08_last.jpg",
+      "label": "shot 08 last"
+    },
+    {
+      "file": "qc_08_mid.jpg",
+      "label": "shot 08 mid"
+    },
+    {
+      "file": "qc_09_first.jpg",
+      "label": "shot 09 first"
+    },
+    {
+      "file": "qc_09_last.jpg",
+      "label": "shot 09 last"
+    },
+    {
+      "file": "qc_09_mid.jpg",
+      "label": "shot 09 mid"
+    },
+    {
+      "file": "qc_10_first.jpg",
+      "label": "shot 10 first"
+    },
+    {
+      "file": "qc_10_last.jpg",
+      "label": "shot 10 last"
+    },
+    {
+      "file": "qc_10_mid.jpg",
+      "label": "shot 10 mid"
+    },
+    {
+      "file": "qc_11_first.jpg",
+      "label": "shot 11 first"
+    },
+    {
+      "file": "qc_11_last.jpg",
+      "label": "shot 11 last"
+    },
+    {
+      "file": "qc_11_mid.jpg",
+      "label": "shot 11 mid"
+    },
+    {
+      "file": "qc_12_first.jpg",
+      "label": "shot 12 first"
+    },
+    {
+      "file": "qc_12_last.jpg",
+      "label": "shot 12 last"
+    },
+    {
+      "file": "qc_12_mid.jpg",
+      "label": "shot 12 mid"
+    },
+    {
+      "file": "qc_13_first.jpg",
+      "label": "shot 13 first"
+    },
+    {
+      "file": "qc_13_last.jpg",
+      "label": "shot 13 last"
+    },
+    {
+      "file": "qc_13_mid.jpg",
+      "label": "shot 13 mid"
+    },
+    {
+      "file": "qc_14_first.jpg",
+      "label": "shot 14 first"
+    },
+    {
+      "file": "qc_14_last.jpg",
+      "label": "shot 14 last"
+    },
+    {
+      "file": "qc_14_mid.jpg",
+      "label": "shot 14 mid"
+    },
+    {
+      "file": "qc_15_first.jpg",
+      "label": "shot 15 first"
+    },
+    {
+      "file": "qc_15_last.jpg",
+      "label": "shot 15 last"
+    },
+    {
+      "file": "qc_15_mid.jpg",
+      "label": "shot 15 mid"
+    }
+  ],
+  "clips": [
+    "clip_01.mp4",
+    "clip_02.mp4",
+    "clip_03.mp4",
+    "clip_04.mp4",
+    "clip_05.mp4",
+    "clip_06.mp4",
+    "clip_07.mp4",
+    "clip_08.mp4",
+    "clip_09.mp4",
+    "clip_10.mp4",
+    "clip_11.mp4",
+    "clip_12.mp4",
+    "clip_13.mp4",
+    "clip_14.mp4",
+    "clip_15.mp4"
+  ]
+}

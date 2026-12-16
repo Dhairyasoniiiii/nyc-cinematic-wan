@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC cinematic journey — inspection</title>
+<style>
+  :root{--bg:#0b0d10;--ink:#e8e4dc;--dim:#9aa1a8;--faint:#6f767e;--line:#23272d;--gold:#d7b46a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+  main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+  h1{font:500 23px/1.25 Georgia,serif;margin:0 0 8px}
+  p{color:var(--dim);margin:0 0 18px}
+  video{width:100%;background:#000;border:1px solid #2a2f36;display:block}
+  ul{padding-left:18px;color:var(--dim)}
+  li{margin:6px 0}
+  .tag{display:inline-block;border:1px solid #6f5a32;color:var(--gold);padding:2px 8px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:26px}
+  figure{margin:0;border:1px solid var(--line);background:#0e1116}
+  figure img{width:100%;display:block}
+  figcaption{padding:6px 8px;color:var(--faint);font-size:12px}
+  h2{font:500 16px/1.3 Georgia,serif;margin:30px 0 10px;color:var(--gold)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+  .shot{border:1px solid var(--line);background:#0e1116}
+  .shot video{width:100%;border:0}
+  .shot p{padding:7px 9px;margin:0;color:var(--faint);font-size:12px;line-height:1.45}
+  .shot p b{color:var(--gold);font-weight:500}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+  td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;color:var(--dim)}
+  th{color:var(--faint);font-weight:400}
+  code{color:var(--gold)}
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;color:var(--faint);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="tag" id="tag">loading manifest…</div>
+  <h1>Empire orbit → Brooklyn Bridge → car ride-along → cloud climb → phoenix → yacht → Statue of Liberty</h1>
+  <p>Rendered shot-by-shot with <strong>Wan2.2-TI2V-5B</strong>, an open-weight video model, running on Kaggle's free T4 GPUs. One clip per camera beat of the reference OSMNYC journey, cross-faded into a single continuous golden-hour film. Scrub freely.</p>
+  <video id="v" src="final_nyc_master.mp4" controls playsinline preload="metadata"></video>
+
+  <h2>Shot list</h2>
+  <ul id="shots"></ul>
+
+  <h2>Each camera beat on its own</h2>
+  <div class="shots" id="clips"></div>
+
+  <h2>Frame stills</h2>
+  <div class="grid" id="stills"></div>
+
+  <h2>How this was made</h2>
+  <table id="facts"><tbody></tbody></table>
+  <p id="provenance"></p>
+  <footer>Generative output from an open-weight model — plausible NYC geography, not survey-accurate. Quick tunnels are temporary: the URL lives as long as the tunnel process does.</footer>
+</main>
+<script>
+const LABELS={
+  1:'FPV flyover past One World Trade Center, Lower Manhattan',
+  2:'Helicopter orbit around the Empire State Building mast',
+  3:'FPV dive out of the cloud deck toward the East River',
+  4:'Anamorphic approach into the Brooklyn Bridge through smog',
+  5:'FPV track under the suspension cables onto the deck',
+  6:'Car-mount ride behind a sedan on the bridge deck',
+  7:'Car-mount pull-back rising off the deck into cloud',
+  8:'FPV climb through layered cloud above Manhattan',
+  9:'Third-person reveal of the phoenix over the skyline',
+  10:'Bank through the gull flock, harbor revealed',
+  11:'Arc around the white yacht, Statue of Liberty behind',
+  12:'Push toward Liberty Island',
+  13:'Telephoto close on the crown and gold torch',
+  14:'Orbit across the statue’s east face',
+  15:'Final orbit settling on the torch'
+};
+const shotNum=f=>parseInt((f.match(/clip_(\d+)/)||[0,0])[1],10);
+
+fetch('master_manifest.json').then(r=>r.json()).then(m=>{
+  document.getElementById('tag').textContent =
+    `${m.duration_seconds.toFixed(2)} s · ${m.resolution[0]}×${m.resolution[1]} · ${m.fps} fps · keyframe every ${(12/m.fps).toFixed(2)} s`;
+
+  const ul=document.getElementById('shots');
+  m.shots.forEach(s=>{
+    const li=document.createElement('li');
+    li.textContent=`Shot ${String(s.id).padStart(2,'0')} — ${LABELS[s.id]||''} (source ${s.source_seconds}s)`;
+    ul.appendChild(li);
+  });
+
+  const grid=document.getElementById('clips');
+  (m.clips||[]).forEach(f=>{
+    const n=shotNum(f);
+    const box=document.createElement('div'); box.className='shot';
+    const v=document.createElement('video'); v.src=f; v.controls=true; v.loop=true; v.muted=true; v.playsInline=true; v.preload='none';
+    const p=document.createElement('p');
+    const b=document.createElement('b'); b.textContent='SHOT '+String(n).padStart(2,'0');
+    p.appendChild(b); p.appendChild(document.createTextNode(' '+ (LABELS[n]||'')));
+    box.appendChild(v); box.appendChild(p); grid.appendChild(box);
+  });
+
+  const stills=document.getElementById('stills');
+  (m.stills||[]).forEach(s=>{
+    const fig=document.createElement('figure');
+    const img=document.createElement('img'); img.src=s.file; img.loading='lazy'; img.alt=s.label||'';
+    const cap=document.createElement('figcaption'); cap.textContent=s.label||s.file;
+    fig.appendChild(img); fig.appendChild(cap); stills.appendChild(fig);
+  });
+
+  const rows=[
+    ['Video model', m.model],
+    ['Renderer', m.renderer],
+    ['Camera reference', m.reference],
+    ['Working resolution', m.resolution[0]+'×'+m.resolution[1]],
+    ['Master', m.duration_seconds.toFixed(2)+' s @ '+m.fps+' fps'],
+    ['Assembly', 'cross-fade '+m.overlap+' s, global slowdown '+m.slowdown+'×'],
+    ['Codec', 'H.264 high profile / yuv420p, GOP '+m.gop+', faststart'],
+    ['Audio', 'silent']
+  ];
+  const tb=document.querySelector('#facts tbody');
+  rows.forEach(([k,v])=>{
+    const tr=document.createElement('tr');
+    const th=document.createElement('th'); th.textContent=k;
+    const td=document.createElement('td'); td.textContent=v;
+    tr.appendChild(th); tr.appendChild(td); tb.appendChild(tr);
+  });
+
+  document.getElementById('provenance').textContent =
+    'Every frame here was generated by the open-weight model named above — no stock footage, '+
+    'no paid API and no composited 3D scene is mixed in.';
+}).catch(e=>{
+  document.getElementById('tag').textContent='manifest unavailable — '+e.message;
+});
+</script>
+</body>
+</html>
